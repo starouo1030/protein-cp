@@ -94,7 +94,7 @@ export function AppShell({
 
       {/* Mobile Slim Top Header */}
       <header className="lg:hidden sticky top-0 z-20 bg-canvas/92 backdrop-blur-md border-b border-border-subtle/70">
-        <div className="max-w-[520px] mx-auto px-3.5 h-12 flex items-center justify-between gap-2">
+        <div className="max-w-[520px] mx-auto px-3.5 mob-header-h flex items-center justify-between gap-2">
           {activeTab === 'calculator' && (
             <>
               <button
@@ -155,7 +155,11 @@ export function AppShell({
       </header>
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-[520px] lg:max-w-[1120px] mx-auto px-3.5 lg:px-6 pt-3 lg:pt-6 pb-24 lg:pb-10">
+      <main
+        className={`flex-1 w-full max-w-[520px] lg:max-w-[1120px] mx-auto px-3.5 lg:px-6 pt-2 lg:pt-6 ${
+          activeTab === 'calculator' ? 'mob-calc-main-pb lg:pb-10' : 'pb-24 lg:pb-10'
+        }`}
+      >
         {children}
       </main>
 
@@ -182,7 +186,7 @@ export function AppShell({
             : 'translate-y-0 opacity-100 pointer-events-auto'
         }`}
       >
-        <div className="max-w-[520px] mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
+        <div className="max-w-[520px] mx-auto px-2 pt-1 grid grid-cols-4 gap-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -192,7 +196,7 @@ export function AppShell({
                 type="button"
                 onClick={() => onTabChange(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-[0.97] ${
+                className={`relative mob-nav-btn rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-[0.97] ${
                   active ? 'bg-brand-soft text-brand' : 'text-ink-secondary hover:text-ink'
                 }`}
               >

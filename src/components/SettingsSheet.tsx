@@ -392,6 +392,16 @@ export function SettingsSheet({
           </section>
         </div>
       </div>
+
+      {/* Copyright Footer */}
+      <footer className="pt-2 pb-1 text-center space-y-0.5">
+        <p className="text-xs font-semibold text-ink-secondary">
+          © 2026 staria. All Rights Reserved.
+        </p>
+        <p className="text-[11px] text-ink-muted">
+          蛋白 CP · HK · 僅供個人非商業使用，未經授權禁止複製或商用
+        </p>
+      </footer>
     </div>
   );
 }

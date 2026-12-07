@@ -1,6 +1,8 @@
 {
   "name": "protein-cp-hk",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "staria",
   "version": "2.0.0",
   "type": "module",
   "scripts": {

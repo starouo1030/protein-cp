@@ -24,3 +24,8 @@ npm run build
 - **GitHub Pages**：推送至 GitHub `main` 分支，於 Repo **Settings → Pages → Source** 選擇 **GitHub Actions**，即自動建置發佈至 HTTPS 網址。
 - **Cloudflare Pages / Vercel / Netlify**：直連 Repo，Build Command 填 `npm run build`，Output Directory 填 `dist`。
 - **手機安裝**：iPhone Safari 點「分享 → 加入主畫面」；Android Chrome 點「安裝應用程式」。
+
+## 版權聲明
+
+Copyright © 2026 staria. All Rights Reserved.  
+本專案保留所有權利。未經作者書面授權，嚴禁任何形式之複製、修改、散佈、轉載或商業使用（詳見 [LICENSE](./LICENSE)）。

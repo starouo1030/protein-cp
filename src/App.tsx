@@ -112,7 +112,7 @@ export default function App() {
       onTabChange={setActiveTab}
     >
       {activeTab === 'calculator' && (
-        <div className="space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start animate-fade-up">
+        <div className="mob-calc-stack lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start animate-fade-up">
           {/* Mobile Category Pills (top of stack) */}
           <div className="lg:hidden">
             <CategoryPills activeCategory={calc.category} onChange={calc.handleCategoryChange} />

@@ -23,7 +23,7 @@ export function CategoryPills({
               type="button"
               onClick={() => onChange(catId)}
               aria-pressed={active}
-              className={`h-9 px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all active:scale-[0.98] ${
+              className={`mob-pill-h lg:h-9 px-3 lg:px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all active:scale-[0.98] ${
                 active
                   ? 'bg-brand text-white shadow-xs'
                   : 'bg-surface text-ink-secondary border border-border-subtle hover:border-border-strong hover:text-ink'

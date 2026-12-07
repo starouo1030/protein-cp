@@ -62,13 +62,15 @@ export function CalculatorForm({
   return (
     <section
       aria-label="包裝與營養標籤輸入"
-      className="bg-surface border border-border-subtle rounded-2xl p-4 shadow-card space-y-3"
+      className="bg-surface border border-border-subtle rounded-2xl px-3.5 mob-card-pad lg:p-4 shadow-card mob-form-stack lg:space-y-3"
     >
       {/* Card Header with Quick Clear / Sample Restore */}
       <div className="flex items-center justify-between gap-2 pb-1 border-b border-border-subtle/70">
-        <div className="flex items-center gap-2">
-          <FlaskConical className="w-4 h-4 text-brand" strokeWidth={2} />
-          <h2 className="text-sm font-bold text-ink tracking-[-0.01em]">包裝與營養標籤</h2>
+        <div className="flex items-center gap-1.5 lg:gap-2">
+          <FlaskConical className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-brand" strokeWidth={2} />
+          <h2 className="text-[13px] lg:text-sm font-bold text-ink tracking-[-0.01em]">
+            包裝與營養標籤
+          </h2>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -76,7 +78,7 @@ export function CalculatorForm({
             <button
               type="button"
               onClick={onResetDefault}
-              className="h-7 px-2.5 rounded-lg bg-brand-soft text-brand text-xs font-semibold flex items-center gap-1 hover:bg-brand-soft/80 transition-colors active:scale-[0.98]"
+              className="h-6 lg:h-7 px-2 lg:px-2.5 rounded-lg bg-brand-soft text-brand text-[11px] lg:text-xs font-semibold flex items-center gap-1 hover:bg-brand-soft/80 transition-colors active:scale-[0.98]"
             >
               <RotateCcw className="w-3 h-3" strokeWidth={2.2} />
               載入範例
@@ -86,13 +88,13 @@ export function CalculatorForm({
             type="button"
             disabled={!hasAnyInput}
             onClick={onClear}
-            className={`h-7 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors ${
+            className={`h-6 lg:h-7 px-2 lg:px-2.5 rounded-lg text-[11px] lg:text-xs font-semibold flex items-center gap-1 transition-colors ${
               hasAnyInput
                 ? 'text-ink-secondary hover:text-ink hover:bg-surface-subtle active:scale-[0.98]'
                 : 'text-ink-muted/60 cursor-not-allowed'
             }`}
           >
-            <Eraser className="w-3.5 h-3.5" strokeWidth={2} />
+            <Eraser className="w-3 h-3 lg:w-3.5 lg:h-3.5" strokeWidth={2} />
             清空
           </button>
         </div>
@@ -100,15 +102,18 @@ export function CalculatorForm({
 
       {/* Row 1: Price + Inline Currency */}
       <div>
-        <label htmlFor="price-input" className="block text-xs font-semibold text-ink-secondary mb-1.5">
+        <label
+          htmlFor="price-input"
+          className="block text-[11px] lg:text-xs leading-tight font-semibold text-ink-secondary mb-1 lg:mb-1.5"
+        >
           入手售價
         </label>
-        <div className="flex items-center h-11 rounded-xl bg-surface-subtle border border-transparent focus-within:border-brand focus-within:bg-surface transition-colors">
+        <div className="flex items-center mob-input-h lg:h-11 rounded-xl bg-surface-subtle border border-transparent focus-within:border-brand focus-within:bg-surface transition-colors">
           <select
             aria-label="貨幣"
             value={input.currency}
             onChange={(e) => onCurrencyChange(e.target.value as CurrencyCode)}
-            className="py-1.5 pl-3 pr-2 bg-transparent text-xs font-mono font-bold text-ink border-0 focus:outline-none cursor-pointer shrink-0"
+            className="py-1 pl-2.5 lg:pl-3 pr-1.5 lg:pr-2 bg-transparent text-xs font-mono font-bold text-ink border-0 focus:outline-none cursor-pointer shrink-0"
           >
             {CURRENCY_OPTIONS.map((code) => (
               <option key={code} value={code}>
@@ -116,7 +121,7 @@ export function CalculatorForm({
               </option>
             ))}
           </select>
-          <span className="h-5 w-px bg-border-strong" aria-hidden="true" />
+          <span className="h-4 lg:h-5 w-px bg-border-strong" aria-hidden="true" />
           <input
             id="price-input"
             type="text"
@@ -124,17 +129,17 @@ export function CalculatorForm({
             value={raw.price}
             onChange={(e) => onRawChange('price', e.target.value)}
             placeholder="例如 459"
-            className="flex-1 h-full px-3 bg-transparent text-base font-mono font-bold text-ink tabular-nums focus:outline-none"
+            className="flex-1 h-full px-2.5 lg:px-3 bg-transparent text-[15px] lg:text-base font-mono font-bold text-ink tabular-nums focus:outline-none"
           />
         </div>
       </div>
 
       {/* Row 2: Total Servings | Net Weight + Unit */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
         <div>
           <label
             htmlFor="servings-input"
-            className="block text-xs font-semibold text-ink-secondary mb-1.5"
+            className="block text-[11px] lg:text-xs leading-tight font-semibold text-ink-secondary mb-1 lg:mb-1.5"
           >
             總份數
           </label>
@@ -146,9 +151,9 @@ export function CalculatorForm({
               value={raw.servingsPerPack}
               onChange={(e) => onRawChange('servingsPerPack', e.target.value)}
               placeholder={inferredServingsPlaceholder}
-              className="w-full h-11 pl-3 pr-8 rounded-xl bg-surface-subtle text-sm font-mono font-bold text-ink tabular-nums border border-transparent focus:border-brand focus:bg-surface focus:outline-none transition-colors"
+              className="w-full mob-input-h lg:h-11 pl-2.5 lg:pl-3 pr-7 lg:pr-8 rounded-xl bg-surface-subtle text-sm font-mono font-bold text-ink tabular-nums border border-transparent focus:border-brand focus:bg-surface focus:outline-none transition-colors"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-ink-secondary pointer-events-none">
+            <span className="absolute right-2.5 lg:right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-ink-secondary pointer-events-none">
               份
             </span>
           </div>
@@ -157,11 +162,11 @@ export function CalculatorForm({
         <div>
           <label
             htmlFor="weight-input"
-            className="block text-xs font-semibold text-ink-secondary mb-1.5"
+            className="block text-[11px] lg:text-xs leading-tight font-semibold text-ink-secondary mb-1 lg:mb-1.5"
           >
             淨重 / 容量
           </label>
-          <div className="flex items-center h-11 rounded-xl bg-surface-subtle border border-transparent focus-within:border-brand focus-within:bg-surface transition-colors">
+          <div className="flex items-center mob-input-h lg:h-11 rounded-xl bg-surface-subtle border border-transparent focus-within:border-brand focus-within:bg-surface transition-colors">
             <input
               id="weight-input"
               type="text"
@@ -169,13 +174,13 @@ export function CalculatorForm({
               value={raw.netWeightPerPack}
               onChange={(e) => onRawChange('netWeightPerPack', e.target.value)}
               placeholder={isLiquid ? '1' : '5'}
-              className="w-full min-w-0 h-full pl-3 pr-1 bg-transparent text-sm font-mono font-bold text-ink tabular-nums focus:outline-none"
+              className="w-full min-w-0 h-full pl-2.5 lg:pl-3 pr-1 bg-transparent text-sm font-mono font-bold text-ink tabular-nums focus:outline-none"
             />
             <select
               aria-label="重量或容量單位"
               value={input.netWeightUnit}
               onChange={(e) => onWeightUnitChange(e.target.value as WeightUnit)}
-              className="py-1.5 pl-1 pr-2.5 bg-transparent text-xs font-mono font-bold text-ink border-0 focus:outline-none shrink-0 cursor-pointer"
+              className="py-1 pl-1 pr-2 lg:pr-2.5 bg-transparent text-xs font-mono font-bold text-ink border-0 focus:outline-none shrink-0 cursor-pointer"
             >
               {WEIGHT_UNITS.map((u) => (
                 <option key={u.value} value={u.value}>
@@ -188,11 +193,11 @@ export function CalculatorForm({
       </div>
 
       {/* Row 3: Dual Bidirectional Protein Inputs */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
         <div>
           <label
             htmlFor="protein-serving-input"
-            className="flex items-center justify-between text-xs font-semibold text-ink-secondary mb-1.5"
+            className="flex items-center justify-between text-[11px] lg:text-xs leading-tight font-semibold text-ink-secondary mb-1 lg:mb-1.5"
           >
             <span className="flex items-center gap-1.5">
               {isServingActive && raw.proteinPerServing !== '' && (
@@ -212,13 +217,13 @@ export function CalculatorForm({
               value={raw.proteinPerServing}
               onChange={(e) => onProteinPerServingChange(e.target.value)}
               placeholder={inferredPerServingPlaceholder}
-              className={`w-full h-11 pl-3 pr-8 rounded-xl text-sm font-mono font-bold text-ink tabular-nums border focus:border-brand focus:bg-surface focus:outline-none transition-colors ${
+              className={`w-full mob-input-h lg:h-11 pl-2.5 lg:pl-3 pr-7 lg:pr-8 rounded-xl text-sm font-mono font-bold text-ink tabular-nums border focus:border-brand focus:bg-surface focus:outline-none transition-colors ${
                 isServingActive && raw.proteinPerServing !== ''
                   ? 'bg-surface border-brand/60'
                   : 'bg-surface-subtle border-transparent'
               }`}
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
+            <span className="absolute right-2.5 lg:right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
               g
             </span>
           </div>
@@ -227,7 +232,7 @@ export function CalculatorForm({
         <div>
           <label
             htmlFor="protein-100-input"
-            className="flex items-center justify-between text-xs font-semibold text-ink-secondary mb-1.5"
+            className="flex items-center justify-between text-[11px] lg:text-xs leading-tight font-semibold text-ink-secondary mb-1 lg:mb-1.5"
           >
             <span className="flex items-center gap-1.5">
               {isPer100Active && raw.proteinPer100 !== '' && (
@@ -247,13 +252,13 @@ export function CalculatorForm({
               value={raw.proteinPer100}
               onChange={(e) => onProteinPer100Change(e.target.value)}
               placeholder={inferredPer100Placeholder}
-              className={`w-full h-11 pl-3 pr-8 rounded-xl text-sm font-mono font-bold text-ink tabular-nums border focus:border-brand focus:bg-surface focus:outline-none transition-colors ${
+              className={`w-full mob-input-h lg:h-11 pl-2.5 lg:pl-3 pr-7 lg:pr-8 rounded-xl text-sm font-mono font-bold text-ink tabular-nums border focus:border-brand focus:bg-surface focus:outline-none transition-colors ${
                 isPer100Active && raw.proteinPer100 !== ''
                   ? 'bg-surface border-brand/60'
                   : 'bg-surface-subtle border-transparent'
               }`}
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
+            <span className="absolute right-2.5 lg:right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
               g
             </span>
           </div>
@@ -261,11 +266,11 @@ export function CalculatorForm({
       </div>
 
       {/* Row 4: Serving Size | Calories (Follows Active Basis) */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
         <div>
           <label
             htmlFor="serving-weight-input"
-            className="flex items-center justify-between text-xs font-semibold text-ink-secondary mb-1.5"
+            className="flex items-center justify-between text-[11px] lg:text-xs leading-tight font-semibold text-ink-secondary mb-1 lg:mb-1.5"
           >
             <span>每份{isLiquid ? '容量' : '克數'}</span>
             {result.inferredServingWeightFromNet && raw.servingWeightG === '' && (
@@ -280,9 +285,9 @@ export function CalculatorForm({
               value={raw.servingWeightG}
               onChange={(e) => onRawChange('servingWeightG', e.target.value)}
               placeholder={inferredServingWeightPlaceholder}
-              className="w-full h-11 pl-3 pr-9 rounded-xl bg-surface-subtle text-sm font-mono font-bold text-ink tabular-nums border border-transparent focus:border-brand focus:bg-surface focus:outline-none transition-colors"
+              className="w-full mob-input-h lg:h-11 pl-2.5 lg:pl-3 pr-8 lg:pr-9 rounded-xl bg-surface-subtle text-sm font-mono font-bold text-ink tabular-nums border border-transparent focus:border-brand focus:bg-surface focus:outline-none transition-colors"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
+            <span className="absolute right-2.5 lg:right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
               {isLiquid ? 'ml' : 'g'}
             </span>
           </div>
@@ -291,7 +296,7 @@ export function CalculatorForm({
         <div>
           <label
             htmlFor="calories-input"
-            className="block text-xs font-semibold text-ink-secondary mb-1.5"
+            className="block text-[11px] lg:text-xs leading-tight font-semibold text-ink-secondary mb-1 lg:mb-1.5"
           >
             {isServingActive ? '每份熱量' : `每 100${isLiquid ? 'ml' : 'g'} 熱量`}
           </label>
@@ -303,9 +308,9 @@ export function CalculatorForm({
               value={raw.calories}
               onChange={(e) => onRawChange('calories', e.target.value)}
               placeholder="選填"
-              className="w-full h-11 pl-3 pr-11 rounded-xl bg-surface-subtle text-sm font-mono font-bold text-ink tabular-nums border border-transparent focus:border-brand focus:bg-surface focus:outline-none transition-colors"
+              className="w-full mob-input-h lg:h-11 pl-2.5 lg:pl-3 pr-10 lg:pr-11 rounded-xl bg-surface-subtle text-sm font-mono font-bold text-ink tabular-nums border border-transparent focus:border-brand focus:bg-surface focus:outline-none transition-colors"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
+            <span className="absolute right-2.5 lg:right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-ink-secondary pointer-events-none">
               kcal
             </span>
           </div>
