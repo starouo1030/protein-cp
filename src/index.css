@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F5F7F5;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #ECF0ED;
+  --color-surface-hover: #E3E9E5;
+  --color-border-subtle: #DCE3DE;
+  --color-border-strong: #C5D0C9;
+
+  --color-ink: #111916;
+  --color-ink-secondary: #52605A;
+  --color-ink-muted: #7A8882;
+
+  --color-brand: #0E5A43;
+  --color-brand-hover: #0B4936;
+  --color-brand-soft: #E6F2EE;
+  --color-brand-mint: #ABF1D2;
+
+  --color-tier-best: #15803D;
+  --color-tier-best-bg: #E6F6EC;
+  --color-tier-cheap: #2E8B57;
+  --color-tier-cheap-bg: #EDF8F1;
+  --color-tier-average: #52605A;
+  --color-tier-average-bg: #EEF1EF;
+  --color-tier-expensive: #B46214;
+  --color-tier-expensive-bg: #FEF3E6;
+  --color-tier-overpriced: #C0362C;
+  --color-tier-overpriced-bg: #FDECEB;
+
+  --color-lean: #0E5A43;
+  --color-lean-bg: #E6F2EE;
+  --color-balanced: #3B5B78;
+  --color-balanced-bg: #EAF1F7;
+  --color-dense: #B46214;
+  --color-dense-bg: #FEF3E6;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --shadow-card: 0 1px 2px rgba(17, 25, 22, 0.04), 0 4px 12px rgba(17, 25, 22, 0.03);
+  --shadow-elevated: 0 4px 16px rgba(14, 90, 67, 0.08), 0 1px 3px rgba(17, 25, 22, 0.05);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-brand);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-nav-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
