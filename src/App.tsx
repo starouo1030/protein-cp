@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Info } from 'lucide-react';
 import type {
   AppTab,
   BenchmarkProduct,
@@ -8,6 +8,7 @@ import type {
 } from './types/protein';
 import { DEFAULT_COMPARE_SAMPLE_IDS, HK_BENCHMARK_PRODUCTS } from './data/hkBenchmarks';
 import { evaluateCompareItems, MAX_COMPARE_ITEMS } from './lib/compare';
+import { isLiquidUnit } from './lib/units';
 import { useAppStorage } from './hooks/useAppStorage';
 import { useCalculatorState } from './hooks/useCalculatorState';
 import { useKeyboardState } from './hooks/useKeyboardState';
@@ -103,11 +104,15 @@ export default function App() {
     setActiveTab('settings');
   }, []);
 
+  const showCannedFoodTip =
+    calc.category === 'food' && !isLiquidUnit(calc.netWeightUnit);
+
   return (
     <AppShell
       activeTab={activeTab}
       compareCount={storage.compareItems.length}
       isKeyboardOpen={isKeyboardOpen}
+      lockMobileScroll={activeTab === 'calculator' && !isKeyboardOpen}
       toastMessage={toastMessage}
       onTabChange={setActiveTab}
     >
@@ -153,14 +158,29 @@ export default function App() {
               onResetDefault={calc.resetToDefault}
             />
 
-            {/* Mobile Warning Banner below CalculatorForm so appearing/disappearing never shifts inputs */}
-            {calc.result.warnings.length > 0 && (
+            {/* Mobile unified single-line status slot below form (0px shift, fits in 1 locked screen) */}
+            {calc.result.warnings.length > 0 ? (
               <div className="lg:hidden">
                 <ResultWarningBanner
                   status={calc.result.status}
                   warnings={calc.result.warnings}
                 />
               </div>
+            ) : showCannedFoodTip ? (
+              <p className="lg:hidden flex items-center gap-1.5 rounded-xl bg-surface-subtle/80 px-2.5 py-1.5 text-[11px] leading-tight font-medium text-ink-secondary">
+                <Info className="w-3.5 h-3.5 shrink-0 text-brand" strokeWidth={2} />
+                <span className="truncate">
+                  罐頭（如水浸吞拿魚）請按標籤填「瀝乾後固體重」
+                </span>
+              </p>
+            ) : null}
+
+            {/* Desktop food canned tip below form */}
+            {showCannedFoodTip && (
+              <p className="hidden lg:flex items-center gap-1.5 rounded-xl bg-surface-subtle/80 px-3 py-2 text-xs font-medium text-ink-secondary">
+                <Info className="w-4 h-4 shrink-0 text-brand" strokeWidth={2} />
+                罐頭（如水浸吞拿魚）請按營養標籤填寫「瀝乾後固體重」
+              </p>
             )}
           </div>
 

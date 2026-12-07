@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { BarChart3, Calculator, Scale, SlidersHorizontal } from 'lucide-react';
 import type { AppTab } from '../types/protein';
 import { BENCHMARK_SURVEY_DATE } from '../data/hkBenchmarks';
@@ -8,6 +8,7 @@ export interface AppShellProps {
   readonly activeTab: AppTab;
   readonly compareCount: number;
   readonly isKeyboardOpen: boolean;
+  readonly lockMobileScroll?: boolean;
   readonly toastMessage: string | null;
   readonly onTabChange: (tab: AppTab) => void;
   readonly children: ReactNode;
@@ -28,12 +29,36 @@ export function AppShell({
   activeTab,
   compareCount,
   isKeyboardOpen,
+  lockMobileScroll = false,
   toastMessage,
   onTabChange,
   children,
 }: AppShellProps) {
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    if (lockMobileScroll) {
+      html.classList.add('mob-scroll-locked');
+      body.classList.add('mob-scroll-locked');
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    } else {
+      html.classList.remove('mob-scroll-locked');
+      body.classList.remove('mob-scroll-locked');
+    }
+    return () => {
+      html.classList.remove('mob-scroll-locked');
+      body.classList.remove('mob-scroll-locked');
+    };
+  }, [lockMobileScroll]);
+
   return (
-    <div className="min-h-dvh bg-canvas text-ink flex flex-col">
+    <div
+      className={`bg-canvas text-ink flex flex-col ${
+        lockMobileScroll
+          ? 'h-dvh overflow-hidden overscroll-none lg:h-auto lg:min-h-dvh lg:overflow-visible'
+          : 'min-h-dvh'
+      }`}
+    >
       {/* Desktop Sticky Top Navigation Bar */}
       <header className="hidden lg:block sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-border-subtle">
         <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between gap-6">

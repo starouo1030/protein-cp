@@ -28,14 +28,14 @@ export function ResultWarningBanner({
     <div
       role="status"
       data-testid="purity-warning-banner"
-      className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs leading-snug font-medium ${
+      className={`flex items-center gap-1.5 lg:gap-2 rounded-xl px-2.5 py-1.5 lg:px-3 lg:py-2 text-[11px] lg:text-xs leading-tight font-medium ${
         status === 'invalid'
           ? 'bg-tier-overpriced-bg text-tier-overpriced border border-tier-overpriced/25'
           : 'bg-tier-expensive-bg text-tier-expensive border border-tier-expensive/25'
       } ${className}`}
     >
-      <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={2} />
-      <span>{warnings[0]}</span>
+      <AlertTriangle className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0" strokeWidth={2} />
+      <span className="truncate lg:whitespace-normal">{warnings[0]}</span>
     </div>
   );
 }

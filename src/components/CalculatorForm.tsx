@@ -1,4 +1,4 @@
-import { Eraser, FlaskConical, Info, RotateCcw } from 'lucide-react';
+import { Eraser, FlaskConical, RotateCcw } from 'lucide-react';
 import type {
   CalculationInput,
   CalculationResult,
@@ -316,14 +316,6 @@ export function CalculatorForm({
           </div>
         </div>
       </div>
-
-      {/* Subtle Food Canned Drained-Weight Tip */}
-      {input.category === 'food' && !isLiquid && (
-        <p className="flex items-center gap-1.5 rounded-xl bg-surface-subtle/70 px-3 py-2 text-[11px] font-medium text-ink-secondary">
-          <Info className="w-3.5 h-3.5 shrink-0 text-brand" strokeWidth={2} />
-          罐頭（如水浸吞拿魚）請按營養標籤填寫「瀝乾後固體重」
-        </p>
-      )}
     </section>
   );
 }
